@@ -88,6 +88,11 @@ const nextConfig = {
         destination: "/private-security-startup/",
         permanent: true,
       },
+       {
+        source: "/uk-consultants-for-sia-acs-certification/",
+        destination: "/prepare-for-sia-acs-certification/",
+        permanent: true,
+      },
       {
         source: "/our-services/internal-audit/",
         destination: "/internal-audit/",
