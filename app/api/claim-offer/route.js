@@ -5,6 +5,10 @@ export async function POST(req) {
   try {
     const body = await req.json();
     const { name, email, phone, company, offerTitle, offerPrice, discount } = body;
+    const priceSummary =
+      offerPrice === undefined || offerPrice === null || offerPrice === ""
+        ? "Confirmed based on the selected consultancy service"
+        : `£${offerPrice}/Month`;
 
     if (!name || !email || !offerTitle) {
       return NextResponse.json(
@@ -20,7 +24,7 @@ export async function POST(req) {
         <h2 style="color: #12066a; border-bottom: 2px solid #997819; padding-bottom: 10px;">New Discount Offer Claimed!</h2>
         <p><strong>Offer Name:</strong> ${offerTitle}</p>
         <p><strong>Discount:</strong> ${discount ? discount + "% OFF" : "N/A"}</p>
-        <p><strong>Starting Price:</strong> £${offerPrice}/Month</p>
+        <p><strong>Pricing:</strong> ${priceSummary}</p>
         <hr style="border: none; border-top: 1px solid #eaeaea; margin: 20px 0;" />
         <h3 style="color: #997819;">Client Details:</h3>
         <p><strong>Name:</strong> ${name}</p>
@@ -52,9 +56,9 @@ export async function POST(req) {
         <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0;">
           <p style="margin: 0 0 5px 0;"><strong>Selected Offer:</strong> ${offerTitle}</p>
           <p style="margin: 0 0 5px 0;"><strong>Discount:</strong> ${discount ? discount + "% OFF" : "Special Rate"}</p>
-          <p style="margin: 0;"><strong>Starting Price:</strong> £${offerPrice}/Month</p>
+          <p style="margin: 0;"><strong>Pricing:</strong> ${priceSummary}</p>
         </div>
-        <p>If you have any urgent queries, feel free to reach out to us directly at <a href="mailto:info@bizgrow-holdings.co.uk" style="color: #997819;">info@bizgrow-holdings.co.uk</a> or call us at <strong>02080904209</strong>.</p>
+        <p>If you have any urgent queries, feel free to reach out to us directly at <a href="mailto:info@bizgrow-holdings.co.uk" style="color: #997819;">info@bizgrow-holdings.co.uk</a> or call us at <strong>07903 332433</strong>.</p>
         <p style="margin-top: 30px;">Best regards,<br/><strong>BizGrow Holdings Team</strong></p>
       </div>
     `;

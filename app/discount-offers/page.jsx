@@ -16,7 +16,13 @@ export const metadata = {
 };
 
 const offersData = [
- 
+  {
+    title: "Christmas Compliance Offer",
+    discount: "up to 50",
+    image: "/christmas-compliance-offer.webp",
+    fullDetail:
+      "Santa's list is checked twice. Has your compliance been checked?\n\nThis Christmas, BizGrow Holdings brings you up to 50% OFF selected consultancy services. Start the new year with your accreditation sorted and more contracts to win.\n\nLimited-time festive offer.\n\nCall 07903 332433\nEmail info@bizgrow-holdings.co.uk",
+  },
 ];
 
 const DiscountPage = () => {
@@ -85,7 +91,7 @@ const DiscountPage = () => {
             </p>
             <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12">
               <div className="text-center">
-                <p className="text-[#12066a] font-black text-lg">02080904209</p>
+                <p className="text-[#12066a] font-black text-lg">07903 332433</p>
                 <p className="text-zinc-500 text-xs font-medium uppercase">
                   Call Us Now
                 </p>
