@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Turnstile } from "@marsidev/react-turnstile";
 import { GoogleLoginButton } from "./AuthButtons";
 
@@ -75,6 +75,7 @@ export default function ReferredClientForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const submissionInProgress = useRef(false);
 
   useEffect(() => {
     if (prefill.name) setName(prefill.name);
@@ -108,14 +109,16 @@ export default function ReferredClientForm({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setError("");
 
+    if (submissionInProgress.current) return;
     if (!captchaToken) {
       setError("Please complete the verification captcha.");
-      setLoading(false);
       return;
     }
+
+    submissionInProgress.current = true;
+    setLoading(true);
+    setError("");
 
     const cleanName = name.trim();
     const cleanCompanyName = companyName.trim();
@@ -204,6 +207,12 @@ User Message: ${cleanMessage || "No additional comments."}`;
           service: service,
           message: structuredMessage,
           coupon: "5% Referral Discount",
+          referrer_name: referrerName || "",
+          referrer_code: referrerCode || "",
+          page_url: window.location.href,
+          page_title: document.title,
+          source_url: document.referrer,
+          form_type: "referral_discount",
           captchaToken,
         }),
       });
@@ -233,6 +242,7 @@ User Message: ${cleanMessage || "No additional comments."}`;
           "An error occurred while submitting your details. Please try again.",
       );
     } finally {
+      submissionInProgress.current = false;
       setLoading(false);
     }
   };

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Send,
   ArrowRight,
@@ -194,15 +194,19 @@ const ContactStep = ({ selectedServices, onBack, coupon, isReferralMode }) => {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(null);
+  const submissionInProgress = useRef(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (submissionInProgress.current) return;
 
     if (!captchaToken) {
       toast.error("Please verify that you are a human.");
       return;
     }
 
+    submissionInProgress.current = true;
     setLoading(true);
 
     let finalizedMessage = e.target.msg?.value || "";
@@ -219,6 +223,11 @@ const ContactStep = ({ selectedServices, onBack, coupon, isReferralMode }) => {
       service: selectedServices.join(", "),
       message: finalizedMessage, 
       coupon: coupon || "",
+      referred_by: e.target.referred_by?.value || "",
+      page_url: window.location.href,
+      page_title: document.title,
+      source_url: document.referrer,
+      form_type: isReferralMode ? "referral" : coupon ? "quotation" : "consultation",
       captchaToken: captchaToken,
     };
 
@@ -256,6 +265,7 @@ const ContactStep = ({ selectedServices, onBack, coupon, isReferralMode }) => {
       toast.error("Network error. Please check your connection.");
     } finally {
       document.body.style.cursor = "default";
+      submissionInProgress.current = false;
       setLoading(false);
     }
   };

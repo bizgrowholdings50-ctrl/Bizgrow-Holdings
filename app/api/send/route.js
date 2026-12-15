@@ -8,6 +8,38 @@ const rateLimit = new Map();
 const RATE_LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutes
 const MAX_REQUESTS = 5; // Max 5 submissions per IP per window
 
+async function sendLeadWebhook(payload) {
+  const leadData = { ...payload };
+  delete leadData.captchaToken;
+  const body = JSON.stringify({
+    ...leadData,
+    phone: payload.number,
+  });
+
+  if (new TextEncoder().encode(body).byteLength >= 1024 * 1024) {
+    console.error("Lead webhook skipped: payload exceeds 1 MB.");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://services.leadconnectorhq.com/hooks/AqZMpBcVCDVL4iiPdwBc/webhook-trigger/47b8008a-b260-4615-b73c-274f1ef53ebe",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+
+    if (!response.ok) {
+      console.error("Lead webhook request failed:", response.status);
+    }
+  } catch (error) {
+    console.error("Lead webhook request failed:", error);
+  }
+}
+
 function checkRateLimit(ip) {
   const now = Date.now();
   const userRequests = rateLimit.get(ip) || [];
@@ -42,8 +74,9 @@ export async function POST(req) {
     }
 
     // 1. Destructure payload parameters
+    const requestData = await req.json();
     const { name, email, number, service, message, coupon, captchaToken } =
-      await req.json();
+      requestData;
 
     // --- CAPTCHA VALIDATION ---
     if (!captchaToken) {
@@ -77,6 +110,15 @@ export async function POST(req) {
     const sanitizedService = service?.trim();
     const sanitizedMessage = message?.trim();
     const sanitizedCoupon = coupon?.trim() || "";
+    const webhookPayload = {
+      ...requestData,
+      name: sanitizedName,
+      email: sanitizedEmail,
+      number: sanitizedNumber,
+      service: sanitizedService,
+      message: sanitizedMessage,
+      coupon: sanitizedCoupon,
+    };
 
     // Identify if it's an internal string-matched referral submission
     const isReferralSubmission = sanitizedMessage?.startsWith(
@@ -330,6 +372,7 @@ export async function POST(req) {
   </div>
             `,
       }),
+      sendLeadWebhook(webhookPayload),
     ]);
 
     console.log("Resend send results:", {
