@@ -1,6 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import DiscountWelcomePopup from "@/components/DiscountWelcomePopup";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -15,7 +14,7 @@ import ComplianceChat from "@/components/ComplianceChat";
 import AlertAnnouncementBar from "@/components/AlertPopup";
 import BizGrowAssistant from "@/components/BizGrowAssistant";
 import ScorecardSideCta from "@/components/ScorecardSideCta";
-import BS10119ReadinessPopup from "@/components/BS10119ReadinessPopup";
+import WelcomePopupCoordinator from "@/components/WelcomePopupCoordinator";
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -140,8 +139,7 @@ export default function RootLayout({ children }) {
         <WhatsAppWidget />
         <ScorecardSideCta />
         <BizGrowAssistant />
-        <BS10119ReadinessPopup />
-        {/* <DiscountWelcomePopup /> */}
+        <WelcomePopupCoordinator />
 
 
         

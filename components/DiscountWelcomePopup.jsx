@@ -64,7 +64,7 @@ const itemVariants = {
    MAIN COMPONENT
 ========================================================= */
 
-const DiscountWelcomePopup = () => {
+const DiscountWelcomePopup = ({ isReadinessPopupBusy = false }) => {
   const [showWelcomePopup, setShowWelcomePopup] = useState(false);
   const [isPopupHovered, setIsPopupHovered] = useState(false);
   
@@ -75,6 +75,7 @@ const DiscountWelcomePopup = () => {
   const router = useRouter();
   const pathname = usePathname();
   const cardRef = useRef(null);
+  const initialPathname = useRef(pathname);
 
   /* =========================================================
      MOUSE TILT
@@ -139,7 +140,7 @@ const DiscountWelcomePopup = () => {
       "/partner/",
     ];
 
-    const normalizedPath = pathname?.toLowerCase() || "";
+    const normalizedPath = initialPathname.current?.toLowerCase() || "";
     const isExcluded = excludedPages.some((route) => {
       const normalizedRoute = route.toLowerCase();
       return (
@@ -152,6 +153,8 @@ const DiscountWelcomePopup = () => {
       setShowWelcomePopup(false);
       return;
     }
+
+    if (isReadinessPopupBusy) return undefined;
 
     const handleScroll = () => {
       if (window.scrollY > 180) {
@@ -170,7 +173,7 @@ const DiscountWelcomePopup = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isReadinessPopupBusy]);
 
   /* =========================================================
      CARD INTRO FLIP & NUMBER DELAY
@@ -199,14 +202,14 @@ const DiscountWelcomePopup = () => {
      AUTO CLOSE AFTER INACTIVITY
   ========================================================= */
   useEffect(() => {
-    if (!showWelcomePopup || isPopupHovered) return;
+    if (!showWelcomePopup || isPopupHovered || !introFinished) return;
 
     const inactivityTimer = setTimeout(() => {
       setShowWelcomePopup(false);
-    }, 6500);
+    }, 8000);
 
     return () => clearTimeout(inactivityTimer);
-  }, [showWelcomePopup, isPopupHovered]);
+  }, [showWelcomePopup, isPopupHovered, introFinished]);
 
   /* =========================================================
      MOUSE MOVEMENT & CLOSE / NAVIGATION
@@ -389,7 +392,7 @@ const DiscountWelcomePopup = () => {
                             className="font-black uppercase tracking-[0.25em] text-[9px]"
                             style={{ color: GOLD_LIGHT }}
                           >
-                            𝟏𝟏.𝟏𝟏 𝐒𝐀𝐋𝐄
+                            LIMITED-TIME FESTIVE OFFER
                           </span>
                         </motion.div>
 
@@ -400,11 +403,11 @@ const DiscountWelcomePopup = () => {
                           <span
                             className="block text-white"
                           >
-                            BS 10119 &amp; ISO
+                            CHRISTMAS
                           </span>
-                          <span className="block text-[#997819]">COMPLIANCE</span>
+                          <span className="block text-[#997819]">COMPLIANCE OFFER</span>
                           <span className="block bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(90deg, ${GOLD_LIGHT}, #fff2a8)` }}>
-                            SUPPORT, NOW 25% OFF!
+                            UP TO 50% OFF!
                           </span>
                         </motion.h3>
 
@@ -508,7 +511,7 @@ const DiscountWelcomePopup = () => {
                           </div>
                         </div>
                         <span className="text-[9px] uppercase tracking-[0.25em] text-[#997819] font-bold">
-                          Premium Offer
+                          Festive Offer
                         </span>
                       </div>
                       <div className="py-4">
@@ -521,10 +524,10 @@ const DiscountWelcomePopup = () => {
                       </div>
                       <div>
                         <p className="text-[9px] uppercase tracking-[0.3em] font-bold text-[#997819] mb-2">
-                          𝟏𝟏.𝟏𝟏 𝐒𝐀𝐋𝐄
+                          LIMITED-TIME FESTIVE OFFER
                         </p>
                         <h3 className="text-lg sm:text-2xl font-black uppercase tracking-tight leading-[1.18]">
-                          <span className="block text-white">BS 10119 &amp; ISO COMPLIANCE</span>
+                          <span className="block text-white">CHRISTMAS COMPLIANCE OFFER</span>
                           
                           <span
                             className="block bg-clip-text text-transparent"
@@ -532,13 +535,12 @@ const DiscountWelcomePopup = () => {
                               backgroundImage: `linear-gradient(90deg, ${GOLD_LIGHT}, #fff2a8)`,
                             }}
                           >
-                            SUPPORT, NOW 25% OFF!
+                            UP TO 50% OFF!
                           </span>
                         </h3>
                         <div className="mt-3 max-w-md text-xs text-white/70 leading-relaxed">
-                        
-                          
-                         
+                          On selected consultancy services. Start the new year
+                          with your accreditation sorted.
                         </div>
                       </div>
 

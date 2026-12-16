@@ -9,12 +9,15 @@ const popupLink =
   "https://assessment.bs10119.co.uk/bs10119-score?utm_source=bizgrow_website&utm_medium=readiness_popup&utm_campaign=bs10119_readiness";
 const shownKey = "bizgrow_bs10119_readiness_popup_shown";
 
-export default function BS10119ReadinessPopup() {
+export default function BS10119ReadinessPopup({ onReady, onOpenChange }) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(shownKey)) return undefined;
+      if (window.localStorage.getItem(shownKey)) {
+        onReady?.();
+        return undefined;
+      }
     } catch (error) {
       console.warn("Unable to read BS 10119 popup display state:", error);
     }
@@ -25,10 +28,11 @@ export default function BS10119ReadinessPopup() {
       } catch (error) {
         console.warn("Unable to save BS 10119 popup display state:", error);
       }
+      onOpenChange?.(true);
       setIsOpen(true);
     }, 3000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [onOpenChange, onReady]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -66,6 +70,7 @@ export default function BS10119ReadinessPopup() {
   }, [isOpen]);
 
   const closePopup = () => {
+    onOpenChange?.(false);
     setIsOpen(false);
   };
 
