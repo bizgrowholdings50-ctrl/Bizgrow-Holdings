@@ -12,7 +12,6 @@ import ReferralTracker from "@/components/ReferralTracker";
 import Script from "next/script";
 import ComplianceChat from "@/components/ComplianceChat";
 import AlertAnnouncementBar from "@/components/AlertPopup";
-import BizGrowAssistant from "@/components/BizGrowAssistant";
 import ScorecardSideCta from "@/components/ScorecardSideCta";
 import WelcomePopupCoordinator from "@/components/WelcomePopupCoordinator";
 
@@ -138,7 +137,6 @@ export default function RootLayout({ children }) {
         {/* <ComplianceChat /> */}
         <WhatsAppWidget />
         <ScorecardSideCta />
-        <BizGrowAssistant />
         <WelcomePopupCoordinator />
 
 

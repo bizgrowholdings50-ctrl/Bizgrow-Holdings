@@ -274,7 +274,7 @@ const DiscountWelcomePopup = ({ isReadinessPopupBusy = false }) => {
             rotateY,
             transformPerspective: 1400,
           }}
-          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-[420px] z-[10000]"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-[420px] z-[10000]"
         >
           <div className="relative w-full" style={{ perspective: "1700px" }}>
             <motion.div
