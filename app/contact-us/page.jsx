@@ -2,7 +2,7 @@ import React from "react";
 import FadeIn from "@/components/MotionWrapper";
 import JsonLd from "@/components/JsonLd";
 import { contactPageSchema } from "@/lib/jsonSchemas";
-// import ContactForm from "@/components/ContactForm";
+import ContactForm from "@/components/ContactForm";
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 
 import { createOpenGraph } from "@/lib/openGraphMetadata";
@@ -179,7 +179,8 @@ const ContactPage = async ({ searchParams }) => {
                   : "w-full lg:w-[62%] p-10 md:p-24"
                 }`}
             >
-              {/* <ContactForm /> */}
+              <ContactForm />
+              {/*
               <iframe
                 src="https://api.leadconnectorhq.com/widget/form/cwwPOxrBQ6QQCYgzJZui"
                 style={{ width: "100%", height: "100%", border: "none", borderRadius: "8px" }}
@@ -200,6 +201,7 @@ const ContactPage = async ({ searchParams }) => {
                 title="FRM-01 | BizGrow | Enquiry Form - Personal Details"
               />
               <script src="https://link.msgsndr.com/js/form_embed.js" />
+              */}
             </div>
           </div>
         </section>
