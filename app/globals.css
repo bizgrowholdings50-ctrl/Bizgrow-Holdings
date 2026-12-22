@@ -203,3 +203,13 @@ div.blog-content-flow a,
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+@theme {
+  --animate-summit-marquee: summit-marquee 42s linear infinite;
+
+  @keyframes summit-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Analytics } from "@vercel/analytics/next";
@@ -11,7 +11,6 @@ import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ReferralTracker from "@/components/ReferralTracker";
 import Script from "next/script";
 import ComplianceChat from "@/components/ComplianceChat";
-import AlertAnnouncementBar from "@/components/AlertPopup";
 import ScorecardSideCta from "@/components/ScorecardSideCta";
 import WelcomePopupCoordinator from "@/components/WelcomePopupCoordinator";
 
@@ -130,7 +129,7 @@ export default function RootLayout({ children }) {
         <CustomCursor />
         {/* Keep this ancestor overflow-visible so descendant position: sticky uses the page scroll context. */}
         <div className="relative w-full">
-          <Navbar />
+          <SiteHeader />
           <SmoothScroll>{children}</SmoothScroll>
           <Footer />
         </div>

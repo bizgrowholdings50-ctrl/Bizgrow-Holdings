@@ -236,7 +236,7 @@ const ease = [0.22, 1, 0.36, 1];
    NAVBAR
 ========================================================= */
 
-export default function Navbar() {
+export default function Navbar({ announcementVisible = true }) {
   const pathname = usePathname();
   const normalizePath = (path) => path.replace(/\/$/, "") || "/";
   const currentPath = normalizePath(pathname);
@@ -353,16 +353,20 @@ export default function Navbar() {
       ==================================================== */}
 
       <header
-        className="
+        className={`
           fixed
-          top-4
+          ${announcementVisible ? "top-[56px]" : "top-4"}
           left-0
           right-0
           z-[100]
+          transition-[top]
+          duration-[1000ms]
+          ease-in-out
+          motion-reduce:transition-none
           px-3
           sm:px-5
           xl:px-6
-        "
+        `}
       >
         <nav
           className="
