@@ -13,6 +13,7 @@ import {
   GraduationCap,
   MessageSquareQuote,
   Newspaper,
+  CalendarDays,
   ArrowUpRight,
   ChevronDown,
   ChevronRight,
@@ -228,6 +229,11 @@ const navigation = [
     href: "/blogs",
     icon: Newspaper,
   },
+  {
+    label: "Book a Call",
+    href: "/book-a-call",
+    icon: CalendarDays,
+  },
 ];
 
 const ease = [0.22, 1, 0.36, 1];
@@ -434,7 +440,7 @@ export default function Navbar({ announcementVisible = true }) {
               flex-1
             "
           >
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <PremiumNavLink
                 item={navigation[0]}
                 isActive={pathname === navigation[0].href}
@@ -1171,6 +1177,11 @@ export default function Navbar({ announcementVisible = true }) {
                 item={navigation[4]}
                 isActive={pathname === navigation[4].href}
               />
+
+              <PremiumNavLink
+                item={navigation[5]}
+                isActive={pathname === navigation[5].href}
+              />
             </div>
           </div>
 
@@ -1801,6 +1812,7 @@ function PremiumNavLink({ item, isActive }) {
   return (
     <Link
       href={item.href}
+      aria-current={isActive ? "page" : undefined}
       className="
         group
         relative
@@ -1809,7 +1821,7 @@ function PremiumNavLink({ item, isActive }) {
         justify-center
         h-[52px]
         min-w-[64px]
-        px-5
+        px-3
         rounded-full
         overflow-hidden
         transition-colors
@@ -1818,7 +1830,7 @@ function PremiumNavLink({ item, isActive }) {
     >
       {/* Border appears only while hovering. */}
       <span
-        className="
+        className={`
           absolute
           inset-0
           rounded-full
@@ -1827,23 +1839,30 @@ function PremiumNavLink({ item, isActive }) {
           duration-300
           pointer-events-none
           z-20
-          border-transparent group-hover:border-[#997819]/40
-        "
+          ${
+            isActive
+              ? "border-[#997819]/60"
+              : "border-transparent group-hover:border-[#997819]/40"
+          }
+        `}
       />
 
       {/* Hover-only subtle tint */}
       <span
-        className="
+        className={`
           absolute inset-0 rounded-full z-0
-          bg-black/[0.03] opacity-0
-          group-hover:opacity-100
-          transition-opacity duration-300
-        "
+          transition-colors duration-300
+          ${
+            isActive
+              ? "bg-[#997819]/10"
+              : "bg-black/[0.03] opacity-0 group-hover:opacity-100"
+          }
+        `}
       />
 
       {/* Label */}
       <span
-        className="
+        className={`
           relative
           z-10
           text-[12.5px]
@@ -1852,8 +1871,12 @@ function PremiumNavLink({ item, isActive }) {
           whitespace-nowrap
           transition-colors
           duration-300
-          text-black/70 group-hover:text-[#12066a]
-        "
+          ${
+            isActive
+              ? "text-[#12066a]"
+              : "text-black/70 group-hover:text-[#12066a]"
+          }
+        `}
       >
         {item.label}
       </span>
