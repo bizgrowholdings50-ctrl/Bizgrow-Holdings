@@ -1,18 +1,10 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import SiteHeader from "@/components/SiteHeader";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
+import RouteAwareSiteChrome from "@/components/RouteAwareSiteChrome";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import CustomCursor from "@/components/Cursor";
-import EndorsalScript from "@/components/EndorsalScript";
-import WhatsAppWidget from "@/components/WhatsAppWidget";
-import ReferralTracker from "@/components/ReferralTracker";
 import Script from "next/script";
 import ComplianceChat from "@/components/ComplianceChat";
-import ScorecardSideCta from "@/components/ScorecardSideCta";
-import WelcomePopupCoordinator from "@/components/WelcomePopupCoordinator";
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -85,7 +77,6 @@ export default function RootLayout({ children }) {
       >
         {isProduction && <Analytics />}
         {isProduction && <SpeedInsights />}
-        {isProduction && <EndorsalScript />}
 
         {/* 🚀 Microsoft Clarity Bulletproof Script - Sirf production par load hoga */}
         {isProduction && (
@@ -100,22 +91,7 @@ export default function RootLayout({ children }) {
           </Script>
         )}
 
-        <ReferralTracker />
-
-        <CustomCursor />
-        {/* Keep this ancestor overflow-visible so descendant position: sticky uses the page scroll context. */}
-        <div className="relative w-full">
-          <SiteHeader />
-          <SmoothScroll>{children}</SmoothScroll>
-          <Footer />
-        </div>
-        {/* <ComplianceChat /> */}
-        <WhatsAppWidget />
-        <ScorecardSideCta />
-        <WelcomePopupCoordinator />
-
-
-        
+        <RouteAwareSiteChrome>{children}</RouteAwareSiteChrome>
       </body>
     </html>
   );

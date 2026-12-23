@@ -12,13 +12,15 @@ export default async function sitemap() {
     
     if (response.ok) {
       const posts = await response.json();
-      blogUrls = posts.map((post) => ({
+      blogUrls = posts
+        .filter((post) => post.slug !== 'quotation-accepted')
+        .map((post) => ({
         // Blogs direct slug par hain (e.g. bizgrow-holdings.com/what-is-pqq)
         url: `${baseUrl}/${post.slug}/`, 
         lastModified: new Date(post.modified),
         changeFrequency: 'weekly',
         priority: 0.7,
-      }));
+        }));
     }
   } catch (error) {
     console.error('Sitemap fetch error:', error);
