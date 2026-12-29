@@ -169,7 +169,7 @@ export default function Footer() {
                   <p className="text-xs text-[#EAB308] font-bold uppercase">
                     Call Us
                   </p>
-                  <p className="text-sm">07898 205035 / 02080904209</p>
+                  <p className="text-sm">07782 222239</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">

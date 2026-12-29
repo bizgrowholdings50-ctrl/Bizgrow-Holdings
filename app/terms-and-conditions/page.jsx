@@ -147,7 +147,7 @@ const TermsConditions = () => {
                     </a>
                   </div>
                   <div className="space-y-4 font-bold text-blue-100/80">
-                    <p className="flex items-center gap-3"><Phone size={20} className="text-[#997819]" /> 07898 205035 / 02080904209</p>
+                    <p className="flex items-center gap-3"><Phone size={20} className="text-[#997819]" /> 07782 222239</p>
                     <p className="flex items-start gap-3"><MapPin size={20} className="text-[#997819] mt-1 shrink-0" /> CEME Campus, Marsh Way, RM13 8EU</p>
                   </div>
                 </div>

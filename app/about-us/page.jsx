@@ -376,11 +376,11 @@ export default function AboutUs() {
                 </Link>
 
                 <a
-                  href="tel:+447898205035"
+                  href="tel:+447782222239"
                   className="bg-white/5 backdrop-blur-xl text-white border border-white/10 px-10 py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-4 hover:bg-white/20 transition-all duration-500"
                 >
-                  <PhoneCall size={18} className="text-[#997819]" /> +44
-                  7898205035
+                  <PhoneCall size={18} className="text-[#997819]" /> 07782
+                  222239
                 </a>
               </div>
             </div>

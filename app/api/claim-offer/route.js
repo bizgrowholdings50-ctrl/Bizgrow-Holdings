@@ -58,7 +58,7 @@ export async function POST(req) {
           <p style="margin: 0 0 5px 0;"><strong>Discount:</strong> ${discount ? discount + "% OFF" : "Special Rate"}</p>
           <p style="margin: 0;"><strong>Pricing:</strong> ${priceSummary}</p>
         </div>
-        <p>If you have any urgent queries, feel free to reach out to us directly at <a href="mailto:info@bizgrow-holdings.co.uk" style="color: #997819;">info@bizgrow-holdings.co.uk</a> or call us at <strong>07903 332433</strong>.</p>
+        <p>If you have any urgent queries, feel free to reach out to us directly at <a href="mailto:info@bizgrow-holdings.co.uk" style="color: #997819;">info@bizgrow-holdings.co.uk</a> or call us at <strong>07782 222239</strong>.</p>
         <p style="margin-top: 30px;">Best regards,<br/><strong>BizGrow Holdings Team</strong></p>
       </div>
     `;

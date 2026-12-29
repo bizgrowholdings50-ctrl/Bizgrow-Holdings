@@ -369,12 +369,12 @@ export default function HomePage() {
 
                 {/* ACCESSIBILITY FIX: Added aria-label and descriptive text
                 <a
-                  href="tel:+447898205035"
-                  aria-label="Call BizGrow Holdings at +44 7898205035"
+                  href="tel:+447782222239"
+                  aria-label="Call BizGrow Holdings at 07782 222239"
                   className="relative group/phone overflow-hidden inline-flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-5 rounded-2xl font-black uppercase tracking-widest text-xs transition-all duration-500 shadow-lg active:scale-95"
                 >
                   <span className="relative z-50 flex items-center gap-3 transition-colors duration-500 group-hover/phone:text-[#12066a]">
-                    <PhoneCall size={18} /> +44 7898205035
+                    <PhoneCall size={18} /> 07782 222239
                   </span>
                   <div className="absolute inset-0 bg-white -translate-x-full group-hover/phone:translate-x-0 transition-transform duration-500 ease-out z-40" />
                 </a> */}

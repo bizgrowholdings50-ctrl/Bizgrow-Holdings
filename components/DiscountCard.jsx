@@ -323,7 +323,7 @@ const DiscountCard = ({ offer }) => {
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
-                        placeholder="07898..."
+                        placeholder="+44 7123 456789"
                         className="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 text-sm font-medium focus:outline-none focus:border-[#12066a]"
                       />
                     </div>
