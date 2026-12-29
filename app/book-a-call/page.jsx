@@ -3,7 +3,7 @@ import BookingCalendarTabs from "./BookingCalendarTabs";
 export const metadata = {
   title: "Book a Call | BizGrow Holdings",
   description:
-    "Choose a discovery, renewal and audit, or onboarding kickoff call with BizGrow Holdings.",
+    "Choose a discovery, renewal and audit, onboarding kickoff, or BS10119 consultation call with BizGrow Holdings.",
 };
 
 export default function BookACallPage() {

@@ -22,6 +22,12 @@ const calendars = [
     src: "https://api.leadconnectorhq.com/widget/booking/CLzWhtuuWXLw31xRkBb2",
     iframeId: "CLzWhtuuWXLw31xRkBb2_1798018341629",
   },
+  {
+    id: "bs10119",
+    label: "BS10119 Leads",
+    src: "https://api.leadconnectorhq.com/widget/booking/DbbgXQVxBIKzc5TwwpQI",
+    iframeId: "DbbgXQVxBIKzc5TwwpQI_1798445688846",
+  },
 ];
 
 export default function BookingCalendarTabs() {
@@ -31,7 +37,7 @@ export default function BookingCalendarTabs() {
     <>
       <div
         aria-label="Choose a call type"
-        className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3"
+        className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
         role="tablist"
       >
         {calendars.map((calendar) => {
